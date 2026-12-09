@@ -1,6 +1,6 @@
 from .usuario import registrar_usuario, inicio_sesion
 
-def menu_principal(validador, usuario, sesion):
+def menu_principal(repo, validador, usuario, sesion):
     print("=====" * 6)
     print("\n Seleccione una opción:")
 
@@ -15,10 +15,10 @@ def menu_principal(validador, usuario, sesion):
         print(" Opción no válida, intente nuevamente.")
     else:
         if opcion == "1":
+            usuario = inicio_sesion(repo)
+
             if usuario:
-                sesion = inicio_sesion(usuario)
-            else:
-                print("\n Usuario no registrado, intente nuevamente.")
+                sesion = True
 
         if opcion == "2":
             print(" Que le vaya bien.")
@@ -26,6 +26,6 @@ def menu_principal(validador, usuario, sesion):
             sesion = False
 
         if opcion == "3":
-            usuario = registrar_usuario()
+            registrar_usuario(repo)
 
     return validador, usuario, sesion
